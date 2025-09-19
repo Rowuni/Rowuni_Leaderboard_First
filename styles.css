@@ -1,0 +1,705 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: transparent;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Container principal */
+.widget-container {
+    width: 400px;
+    min-height: 200px; /* Hauteur minimale */
+    height: auto; /* S'ajuste automatiquement au contenu */
+    background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+    border-radius: 0;
+    box-shadow: 
+        0 0 20px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    border: 1px solid #333333;
+    overflow: visible; /* Permet l'affichage de tout le contenu */
+    animation: slideIn 0.5s ease-out;
+    position: relative;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #352f2f 0%, #ff0000 50%, #352f2f 100%);
+    padding: 18px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #333333;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    animation: shimmer 3s infinite;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #666666, transparent);
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(255, 255, 255, 0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Leaderboard */
+.leaderboard {
+    padding: 15px 20px;
+    max-height: none; /* Supprime la limite de hauteur pour afficher tous les membres */
+    overflow: visible; /* Permet l'affichage de tous les éléments */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+}
+
+/* Entrées du classement */
+.leaderboard-entry {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px; /* Réduit pour plus d'entrées */
+    margin-bottom: 1px; /* Réduit pour plus d'entrées */
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.03) 0%, 
+        rgba(255, 255, 255, 0.06) 50%, 
+        rgba(255, 255, 255, 0.03) 100%);
+    border-radius: 0;
+    border-left: 3px solid transparent;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0); /* Force hardware acceleration */
+    will-change: transform, opacity; /* Optimize for animations */
+}
+
+/* Animation de montée dans le classement */
+.leaderboard-entry.rank-up {
+    animation: rankUpGlow 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left-color: #22c55e;
+    background: linear-gradient(90deg, 
+        rgba(34, 197, 94, 0.15) 0%, 
+        rgba(34, 197, 94, 0.25) 50%, 
+        rgba(34, 197, 94, 0.15) 100%);
+}
+
+/* Animation style course automobile - glissement vers le haut */
+.leaderboard-entry.racing-up {
+    animation: racingSlideUp 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    z-index: 100;
+}
+
+@keyframes racingSlideUp {
+    0% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+        border-left-color: transparent;
+    }
+    15% {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+        border-left-color: #22c55e;
+        background: linear-gradient(90deg, 
+            rgba(34, 197, 94, 0.2) 0%, 
+            rgba(34, 197, 94, 0.3) 50%, 
+            rgba(34, 197, 94, 0.2) 100%);
+    }
+    25% {
+        transform: translateY(-15px) scale(1.03);
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6);
+    }
+    50% {
+        transform: translateY(-25px) scale(1.04);
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.8);
+    }
+    75% {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6);
+    }
+    90% {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 5px 20px rgba(34, 197, 94, 0.4);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 2px 10px rgba(34, 197, 94, 0.2);
+        border-left-color: #22c55e;
+        background: linear-gradient(90deg, 
+            rgba(34, 197, 94, 0.1) 0%, 
+            rgba(34, 197, 94, 0.15) 50%, 
+            rgba(34, 197, 94, 0.1) 100%);
+    }
+}
+
+/* Animation pour les entrées qui descendent */
+.leaderboard-entry.racing-down {
+    animation: racingSlideDown 1.0s cubic-bezier(0.25, 0.1, 0.25, 1);
+    z-index: 50;
+}
+
+@keyframes racingSlideDown {
+    0% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+        border-left-color: transparent;
+    }
+    15% {
+        transform: translateY(3px) scale(0.98);
+        box-shadow: 0 -3px 15px rgba(239, 68, 68, 0.3);
+        border-left-color: #ef4444;
+        background: linear-gradient(90deg, 
+            rgba(239, 68, 68, 0.1) 0%, 
+            rgba(239, 68, 68, 0.15) 50%, 
+            rgba(239, 68, 68, 0.1) 100%);
+    }
+    50% {
+        transform: translateY(8px) scale(0.96);
+        box-shadow: 0 -5px 20px rgba(239, 68, 68, 0.4);
+    }
+    80% {
+        transform: translateY(3px) scale(0.98);
+        box-shadow: 0 -3px 15px rgba(239, 68, 68, 0.3);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 5px rgba(239, 68, 68, 0.1);
+        border-left-color: transparent;
+        background: linear-gradient(90deg, 
+            rgba(255, 255, 255, 0.03) 0%, 
+            rgba(255, 255, 255, 0.06) 50%, 
+            rgba(255, 255, 255, 0.03) 100%);
+    }
+}
+
+/* Animation pour les nouvelles entrées qui arrivent */
+.leaderboard-entry.racing-new {
+    animation: racingNewEntry 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes racingNewEntry {
+    0% {
+        transform: translateX(-100%) scale(0.8);
+        opacity: 0;
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0);
+    }
+    20% {
+        transform: translateX(-20%) scale(0.9);
+        opacity: 0.7;
+        box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+    }
+    40% {
+        transform: translateX(10%) scale(1.05);
+        opacity: 0.9;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        border-left-color: #3b82f6;
+        background: linear-gradient(90deg, 
+            rgba(59, 130, 246, 0.2) 0%, 
+            rgba(59, 130, 246, 0.3) 50%, 
+            rgba(59, 130, 246, 0.2) 100%);
+    }
+    70% {
+        transform: translateX(-5%) scale(1.02);
+        opacity: 1;
+        box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
+        border-left-color: transparent;
+        background: linear-gradient(90deg, 
+            rgba(255, 255, 255, 0.03) 0%, 
+            rgba(255, 255, 255, 0.06) 50%, 
+            rgba(255, 255, 255, 0.03) 100%);
+    }
+}
+
+@keyframes rankUpGlow {
+    0% {
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+        transform: translateX(0) scale(1);
+    }
+    25% {
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.8);
+        transform: translateX(3px) scale(1.02);
+    }
+    75% {
+        box-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
+        transform: translateX(-3px) scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Effet persistant de montée (reste 5 minutes) */
+.leaderboard-entry.rank-up-persistent {
+    border-left-color: #22c55e;
+    background: linear-gradient(90deg, 
+        rgba(34, 197, 94, 0.1) 0%, 
+        rgba(34, 197, 94, 0.15) 50%, 
+        rgba(34, 197, 94, 0.1) 100%);
+    box-shadow: 0 2px 10px rgba(34, 197, 94, 0.2);
+}
+
+/* Effet persistant de descente (reste 5 minutes) */
+.leaderboard-entry.rank-down-persistent {
+    border-left-color: #ef4444;
+    background: linear-gradient(90deg, 
+        rgba(239, 68, 68, 0.1) 0%, 
+        rgba(239, 68, 68, 0.15) 50%, 
+        rgba(239, 68, 68, 0.1) 100%);
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.2);
+}
+
+/* Flèches positionnées fixement à 350px à droite du rang */
+.rank-up-arrow,
+.rank-down-arrow {
+    position: absolute;
+    left: 180px; /* Distance fixe depuis le bord gauche du .rank */
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-up-arrow {
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+}
+
+.rank-down-arrow {
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+    left: 190px;
+}
+
+/* Rang */
+.rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #1f2937 100%);
+    border-radius: 0;
+    font-weight: 800;
+    font-size: 14px;
+    margin-right: 18px;
+    box-shadow: 
+        0 0 15px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative; /* Référence pour la flèche */
+    z-index: 1;
+}
+
+/* Styles spéciaux pour le top 3 */
+.rank.gold {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+    color: #111827;
+    font-weight: 900;
+    border: 2px solid #fcd34d;
+    box-shadow: 
+        0 0 20px rgba(251, 191, 36, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: goldShine 3s ease-in-out infinite;
+}
+
+.rank.silver {
+    background: linear-gradient(135deg, #9ca3af 0%, #d1d5db 50%, #9ca3af 100%);
+    color: #111827;
+    font-weight: 900;
+    border: 2px solid #e5e7eb;
+    box-shadow: 
+        0 0 20px rgba(209, 213, 219, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: silverShine 3.5s ease-in-out infinite;
+}
+
+.rank.bronze {
+    background: linear-gradient(135deg, #a16207 0%, #cd7c2f 50%, #a16207 100%);
+    color: #ffffff;
+    font-weight: 900;
+    border: 2px solid #d97706;
+    box-shadow: 
+        0 0 20px rgba(205, 124, 47, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    animation: bronzeShine 4s ease-in-out infinite;
+}
+
+/* Effet de reflet pour les rangs du podium */
+.rank.gold::before,
+.rank.silver::before,
+.rank.bronze::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(45deg, 
+        transparent 30%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        transparent 70%);
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    transition: transform 0.6s ease;
+}
+
+/* Animations de reflet spécifiques à chaque médaille */
+@keyframes goldShine {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(251, 191, 36, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    20% {
+        box-shadow: 
+            0 0 30px rgba(251, 191, 36, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    25% {
+        box-shadow: 
+            0 0 35px rgba(251, 191, 36, 0.8),
+            inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    30% {
+        box-shadow: 
+            0 0 30px rgba(251, 191, 36, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+}
+
+.rank.gold::before {
+    animation: goldReflect 3s ease-in-out infinite;
+}
+
+@keyframes goldReflect {
+    0%, 100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        opacity: 0;
+    }
+    20% {
+        transform: translateX(-50%) translateY(-50%) rotate(45deg);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateX(0%) translateY(0%) rotate(45deg);
+        opacity: 0.6;
+    }
+    30% {
+        transform: translateX(50%) translateY(50%) rotate(45deg);
+        opacity: 0.3;
+    }
+    35% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+@keyframes silverShine {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(209, 213, 219, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    25% {
+        box-shadow: 
+            0 0 30px rgba(209, 213, 219, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    30% {
+        box-shadow: 
+            0 0 35px rgba(209, 213, 219, 0.8),
+            inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    35% {
+        box-shadow: 
+            0 0 30px rgba(209, 213, 219, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+}
+
+.rank.silver::before {
+    animation: silverReflect 3.5s ease-in-out infinite;
+}
+
+@keyframes silverReflect {
+    0%, 100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        opacity: 0;
+    }
+    25% {
+        transform: translateX(-50%) translateY(-50%) rotate(45deg);
+        opacity: 0.25;
+    }
+    30% {
+        transform: translateX(0%) translateY(0%) rotate(45deg);
+        opacity: 0.5;
+    }
+    35% {
+        transform: translateX(50%) translateY(50%) rotate(45deg);
+        opacity: 0.25;
+    }
+    40% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bronzeShine {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(205, 124, 47, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    30% {
+        box-shadow: 
+            0 0 30px rgba(205, 124, 47, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    35% {
+        box-shadow: 
+            0 0 35px rgba(205, 124, 47, 0.8),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    40% {
+        box-shadow: 
+            0 0 30px rgba(205, 124, 47, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+}
+
+.rank.bronze::before {
+    animation: bronzeReflect 4s ease-in-out infinite;
+}
+
+@keyframes bronzeReflect {
+    0%, 100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        opacity: 0;
+    }
+    30% {
+        transform: translateX(-50%) translateY(-50%) rotate(45deg);
+        opacity: 0.2;
+    }
+    35% {
+        transform: translateX(0%) translateY(0%) rotate(45deg);
+        opacity: 0.4;
+    }
+    40% {
+        transform: translateX(50%) translateY(50%) rotate(45deg);
+        opacity: 0.2;
+    }
+    45% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Informations utilisateur */
+.user-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.username {
+    font-weight: 700;
+    font-size: 15px;
+    color: #f8fafc;
+    text-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.3px;
+}
+
+.first-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fbbf24;
+    text-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(251, 191, 36, 0.3);
+    padding: 4px 12px;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+    border-radius: 0;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* Animation d'entrée */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation de shimmer */
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Animation pour les nouvelles entrées */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+}
+
+.leaderboard-entry.new {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1), pulseGlow 2s ease-in-out;
+}
+
+/* Animations fluides pour les transitions */
+.leaderboard {
+    /* Force hardware acceleration pour de meilleures performances */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+}
+
+/* Message vide */
+.empty-message {
+    text-align: center;
+    padding: 40px 25px;
+    color: #6b7280;
+    font-style: italic;
+    font-size: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    margin: 10px;
+}
+
+/* Ajout d'effets visuels supplémentaires */
+.widget-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #666666, transparent);
+    z-index: 10;
+}
+
+.widget-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333333, transparent);
+    z-index: 10;
+}
+
+/* Responsive - optimisé pour stream */
+@media (max-width: 450px) {
+    .widget-container {
+        width: 100%;
+        margin: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+    }
+    
+    .username {
+        font-size: 14px;
+    }
+    
+    .first-count {
+        font-size: 13px;
+    }
+    
+    .rank {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+}
+
+/* Optimisations pour OBS Studio */
+@media (max-resolution: 72dpi) {
+    .widget-container {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+    
+    .header h1,
+    .username,
+    .first-count,
+    .rank {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
