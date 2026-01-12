@@ -373,7 +373,7 @@ class FirstsLeaderboard {
                     // Animation de course automobile - glissement vers le haut
                     entry.classList.add('racing-up');
                     
-                    // Animation de la flèche verte - reste 5 minutes
+                    // Animation de la flèche verte - reste 15 minutes
                     if (arrow) {
                         arrow.style.opacity = '1';
                         arrow.style.transform = 'translateX(0)';
@@ -386,11 +386,11 @@ class FirstsLeaderboard {
                             arrow.style.transform = 'translateX(10px)';
                         }, 100);
                         
-                        // Faire disparaître la flèche après 5 minutes (300000ms)
+                        // Faire disparaître la flèche après 15 minutes (900000ms)
                         setTimeout(() => {
                             arrow.style.opacity = '0';
                             arrow.style.transform = 'translateX(0)';
-                        }, 300000);
+                        }, 900000);
                     }
                     
                     // L'animation racing-up se termine après 1.2s mais l'effet persiste
@@ -423,7 +423,7 @@ class FirstsLeaderboard {
                     // Animation de course automobile - glissement vers le bas
                     entry.classList.add('racing-down');
                     
-                    // Animation de la flèche rouge - reste 5 minutes
+                    // Animation de la flèche rouge - reste 15 minutes
                     if (arrow) {
                         arrow.style.opacity = '1';
                         arrow.style.transform = 'translateX(0)';
@@ -436,11 +436,11 @@ class FirstsLeaderboard {
                             arrow.style.transform = 'translateX(10px)';
                         }, 100);
                         
-                        // Faire disparaître la flèche après 5 minutes (300000ms)
+                        // Faire disparaître la flèche après 15 minutes (900000ms)
                         setTimeout(() => {
                             arrow.style.opacity = '0';
                             arrow.style.transform = 'translateX(0)';
-                        }, 300000);
+                        }, 900000);
                     }
                     
                     // L'animation racing-down se termine après 1s mais l'effet persiste
