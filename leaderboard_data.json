@@ -39,8 +39,8 @@
     {
       "username": "Lyannou",
       "displayName": "Lyannou",
-      "firsts": 7,
-      "lastFirstTimestamp": "2025-09-13T12:00:00.000Z"
+      "firsts": 14,
+      "lastFirstTimestamp": "2026-01-10T16:23:41.468328"
     },
     {
       "username": "mkeikoestrella",
@@ -57,14 +57,14 @@
     {
       "username": "opilia_",
       "displayName": "opilia_",
-      "firsts": 7,
-      "lastFirstTimestamp": "2025-09-13T12:00:00.000Z"
+      "firsts": 8,
+      "lastFirstTimestamp": "2025-10-09T21:54:43.718248"
     },
     {
       "username": "nota_",
       "displayName": "nota_",
-      "firsts": 4,
-      "lastFirstTimestamp": "2025-09-13T12:00:00.000Z"
+      "firsts": 5,
+      "lastFirstTimestamp": "2025-09-24T21:43:12.579023"
     },
     {
       "username": "emathieu2009",
@@ -111,8 +111,8 @@
     {
       "username": "RubnK",
       "displayName": "RubnK",
-      "firsts": 9,
-      "lastFirstTimestamp": "2025-09-16T21:42:04.224385"
+      "firsts": 16,
+      "lastFirstTimestamp": "2026-01-22T21:43:01.383877"
     },
     {
       "username": "mashezf",
@@ -125,11 +125,17 @@
       "displayName": "dapa_for",
       "firsts": 1,
       "lastFirstTimestamp": "2025-09-13T12:00:00.000Z"
+    },
+    {
+      "username": "yapudpil_",
+      "displayName": "Yapudpil_",
+      "firsts": 1,
+      "lastFirstTimestamp": "2025-11-02T21:25:55.115228"
     }
   ],
   "metadata": {
-    "lastUpdated": "2025-09-16T21:42:04.224385",
-    "totalUsers": 21,
-    "totalFirsts": 109
+    "lastUpdated": "2026-01-22T21:43:01.383877",
+    "totalUsers": 22,
+    "totalFirsts": 126
   }
 }
