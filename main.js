@@ -325,9 +325,13 @@ class FirstsLeaderboard {
         // Obtenir le nouveau rang après l'ajout
         const newRank = this.getUserRank(usernameKey);
         
-        // Animer si l'utilisateur est monté dans le classement
+        // Animer selon le changement de rang
         if (oldRank > newRank && newRank <= this.maxEntries) {
+            // Monte dans le classement
             this.animateRankUp(originalUsername);
+        } else if (oldRank === newRank && oldRank !== Infinity) {
+            // First sans changement de rang
+            this.animateSameRank(originalUsername);
         }
         
         // Sauvegarder les données
@@ -400,10 +404,10 @@ class FirstsLeaderboard {
                         entry.classList.add('rank-up-persistent');
                     }, 1200);
                     
-                    // Retirer la classe persistante après 5 minutes
+                    // Retirer la classe persistante après 15 minutes
                     setTimeout(() => {
                         entry.classList.remove('rank-up-persistent');
-                    }, 300000);
+                    }, 900000);
                 }
             });
         }, 100);
@@ -449,15 +453,37 @@ class FirstsLeaderboard {
                         entry.classList.add('rank-down-persistent');
                     }, 1000);
                     
-                    // Retirer la classe persistante après 5 minutes
+                    // Retirer la classe persistante après 15 minutes
                     setTimeout(() => {
                         entry.classList.remove('rank-down-persistent');
-                    }, 300000);
+                    }, 900000);
                 }
             });
         }, 100);
         
         console.log(`[Info] ${displayName} descend dans le classement`);
+    }
+
+    // Animation quand un utilisateur prend un first sans changer de rang
+    animateSameRank(displayName) {
+        setTimeout(() => {
+            const entries = document.querySelectorAll('.leaderboard-entry');
+            entries.forEach(entry => {
+                const usernameElement = entry.querySelector('.username');
+                
+                if (usernameElement && usernameElement.textContent === displayName) {
+                    // Animation de la bordure et du background verts sans flèche
+                    entry.classList.add('same-rank-highlight');
+                    
+                    // Retirer l'effet après 15 minutes
+                    setTimeout(() => {
+                        entry.classList.remove('same-rank-highlight');
+                    }, 900000);
+                }
+            });
+        }, 100);
+        
+        console.log(`[Info] ${displayName} a pris un first (rang inchangé)`);
     }
 
     // Importer un classement complet
