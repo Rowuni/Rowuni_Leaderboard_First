@@ -10,14 +10,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 ### À venir
 - Correction alignement flèche de changement de position
 
----
+## [1.2.0] - 2026-01-12
+
+### Ajouté
+- Affichage de la personne qui a eu le first même si elle ne change pas de rang
+
+
 
 ## [1.1.0] - 2026-01-12
 
 ### Modifié
 - Augmentation du temps d'affichage du changement de rang de 5 à 15 minutes
 
----
+
 
 ## [1.0.0] - 2025-09-20
 
