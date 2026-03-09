@@ -139,7 +139,7 @@ Réinitialise le compteur d'un utilisateur à zéro.
 
 ## 📄 Licence
 
-**Copyright © 2025 Rowuni. Tous droits réservés.**
+**Copyright © 2026 Rowuni. Tous droits réservés.**
 
 Ce projet et son code source sont la propriété exclusive de Rowuni. Bien que le code soit accessible publiquement à des fins de consultation et d'apprentissage, **toute utilisation, reproduction, modification, distribution ou exploitation commerciale est strictement interdite sans l'autorisation écrite préalable de l'auteur.**
 
