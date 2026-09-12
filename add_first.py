@@ -14,16 +14,15 @@ from datetime import datetime
 
 SERVER_URL = "http://localhost:8080"
 
-def add_first(username, count=1):
+def add_first(username):
     """Ajouter un first à un utilisateur"""
     try:
         # Méthode GET simple
         url = f"{SERVER_URL}/add-first-simple"
         params = {
-            'username': username,
-            'count': count
+            'username': username
         }
-        
+
         response = requests.get(url, params=params, timeout=5)
         
         if response.status_code == 200:
@@ -45,19 +44,18 @@ def add_first(username, count=1):
 def main():
     global SERVER_URL
     
-    parser = argparse.ArgumentParser(description='Ajouter des firsts au classement')
+    parser = argparse.ArgumentParser(description='Ajouter un first au classement')
     parser.add_argument('username', help='Nom d\'utilisateur')
-    parser.add_argument('-c', '--count', type=int, default=1, help='Nombre de firsts à ajouter (défaut: 1)')
     parser.add_argument('--server', default=SERVER_URL, help=f'URL du serveur (défaut: {SERVER_URL})')
-    
+
     args = parser.parse_args()
-    
+
     # Mettre à jour l'URL du serveur si spécifiée
     SERVER_URL = args.server
-    
-    print(f"[Info] Ajout de {args.count} first(s) pour {args.username}...")
-    
-    success = add_first(args.username, args.count)
+
+    print(f"[Info] Ajout d'un first pour {args.username}...")
+
+    success = add_first(args.username)
     
     if success:
         print(f"[Succes] Terminé ! [{datetime.now().strftime('%H:%M:%S')}]")
@@ -82,10 +80,8 @@ if __name__ == "__main__":
                 if not username:
                     print("[Erreur] Veuillez entrer un nom d'utilisateur")
                     continue
-    
-                count = 1
-                
-                add_first(username, count)
+
+                add_first(username)
                 print()
                 
             except KeyboardInterrupt:

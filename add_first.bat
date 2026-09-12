@@ -17,10 +17,6 @@ if "%1"=="" (
     python add_first.py
     pause
 ) else (
-    if "%2"=="" (
-        python add_first.py "%1"
-    ) else (
-        python add_first.py "%1" -c %2
-    )
+    python add_first.py "%1"
     pause
 )

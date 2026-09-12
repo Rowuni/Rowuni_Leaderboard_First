@@ -116,15 +116,14 @@ Récupère les données du classement complet.
 ```
 
 ### `GET /add-first-simple`
-Ajoute un ou plusieurs "firsts" à un utilisateur.
+Ajoute un "first" à un utilisateur.
 
 **Paramètres** :
 - `username` (string, requis) : Nom d'utilisateur
-- `count` (int, optionnel, défaut: 1) : Nombre de firsts à ajouter (Mettre une valeur supérieure à 1 uniquement dans le cas d'ajustements)
 
 **Exemple** :
 ```
-GET /add-first-simple?username=<username>&count=1
+GET /add-first-simple?username=<username>
 ```
 
 ### `POST /remove-first`
