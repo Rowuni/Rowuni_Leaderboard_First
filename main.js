@@ -51,10 +51,7 @@ class FirstsLeaderboard {
         
         // Afficher le classement initial
         this.updateDisplay();
-        
-        // Sauvegarder automatiquement toutes les 30 secondes
-        setInterval(() => this.saveData(), 30000);
-        
+
         // Mécanisme de sécurité : synchronisation avec le JSON toutes les 15 secondes
         setInterval(() => this.syncWithServerData(), 15000);
         console.log('[Info] Mécanisme de synchronisation automatique activé (15s)');
@@ -197,30 +194,7 @@ class FirstsLeaderboard {
     
     // Écouter les commandes du serveur local
     startServerListener() {
-        // Connexion Server-Sent Events pour recevoir les commandes du serveur
-        if (typeof EventSource !== 'undefined') {
-            const eventSource = new EventSource('/events');
-            
-            eventSource.onmessage = (event) => {
-                try {
-                    const data = JSON.parse(event.data);
-                    if (data.action === 'add_first') {
-                        this.addFirst(data.username);
-                        console.log(`[Info] Commande reçue du serveur: +1 first pour ${data.username}`);
-                    }
-                } catch (error) {
-                    console.error('Erreur lors du traitement de la commande:', error);
-                }
-            };
-            
-            eventSource.onerror = (error) => {
-                console.log('[Info] Connexion au serveur perdue, tentative de reconnexion...');
-            };
-            
-            this.eventSource = eventSource;
-        }
-        
-        // Méthode alternative: polling
+        // Polling pour récupérer les nouvelles commandes du serveur
         this.startPolling();
         
         console.log('[Info] Système d\'écoute des commandes activé');
@@ -820,25 +794,54 @@ class FirstsLeaderboard {
         console.log('Classement réinitialisé');
     }
     
-    // Supprimer un utilisateur du classement
-    removeUser(username) {
-        if (this.data.has(username)) {
-            this.data.delete(username);
+    // Supprimer un utilisateur du classement (persisté côté serveur)
+    async removeUser(username) {
+        const usernameKey = username.trim().toLowerCase();
+        try {
+            const response = await fetch('/remove-user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: usernameKey })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erreur serveur: ${response.status}`);
+            }
+
+            this.data.delete(usernameKey);
             this.updateDisplay();
             this.saveData();
-            console.log(`Utilisateur ${username} supprimé du classement`);
+            console.log(`Utilisateur ${usernameKey} supprimé du classement`);
+        } catch (error) {
+            console.error(`[Erreur] Impossible de supprimer ${usernameKey} côté serveur:`, error);
         }
     }
-    
-    // Modifier le nombre de firsts d'un utilisateur
-    setUserCount(username, count) {
-        if (count > 0) {
-            this.data.set(username, count);
-        } else {
-            this.data.delete(username);
+
+    // Modifier le nombre de firsts d'un utilisateur (persisté côté serveur, pour les corrections)
+    async setUserCount(username, count) {
+        const usernameKey = username.trim().toLowerCase();
+        try {
+            const response = await fetch('/set-user-count', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: usernameKey, count })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erreur serveur: ${response.status}`);
+            }
+
+            if (count > 0) {
+                this.data.set(usernameKey, count);
+            } else {
+                this.data.delete(usernameKey);
+            }
+            this.updateDisplay();
+            this.saveData();
+            console.log(`Compteur corrigé pour ${usernameKey}: ${count}`);
+        } catch (error) {
+            console.error(`[Erreur] Impossible de corriger le compteur de ${usernameKey} côté serveur:`, error);
         }
-        this.updateDisplay();
-        this.saveData();
     }
     
     // Échapper le HTML pour éviter les injections
@@ -948,7 +951,6 @@ function initializeWidget() {
             forceSync: () => leaderboard.forcSync(),
             
             // Debug et utilitaires
-            debug: () => leaderboard.debugLog('Test manuel depuis la console'),
             forceUpdate: () => leaderboard.updateDisplay(),
             
             // Utilitaires
@@ -979,7 +981,6 @@ function initializeWidget() {
 - forceSync()                            : Forcer une synchronisation manuelle
 
 [Info] DEBUG:
-- debug()                                : Test de debug
 - forceUpdate()                          : Forcer la mise à jour de l'affichage
 
 [Info] EXEMPLES D'USAGE:

@@ -126,11 +126,22 @@ Ajoute un "first" à un utilisateur.
 GET /add-first-simple?username=<username>
 ```
 
-### `POST /remove-first`
-Retire un ou plusieurs "firsts" d'un utilisateur.
+### `POST /set-user-count`
+Corrige manuellement le nombre de firsts d'un utilisateur (utilisé par `firstsLeaderboard.setUserCount()` dans la console du widget).
 
-### `POST /reset-user`
-Réinitialise le compteur d'un utilisateur à zéro.
+**Corps de la requête** :
+```json
+{ "username": "<username>", "count": 5 }
+```
+Un `count` à 0 ou négatif supprime l'utilisateur du classement.
+
+### `POST /remove-user`
+Supprime un utilisateur du classement (utilisé par `firstsLeaderboard.removeUser()` dans la console du widget).
+
+**Corps de la requête** :
+```json
+{ "username": "<username>" }
+```
 
 ## 👥 Contributeurs
 

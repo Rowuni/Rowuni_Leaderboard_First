@@ -95,6 +95,42 @@ def add_first_to_user(username):
     save_leaderboard_data(data)
     return data
 
+def set_user_count(username, count):
+    """Définir le nombre exact de firsts d'un utilisateur (correction manuelle)"""
+    data = load_leaderboard_data()
+    username_key = username.lower()
+    current_timestamp = datetime.now().isoformat()
+
+    user_found = False
+    for i, user in enumerate(data["leaderboard"]):
+        if user["username"].lower() == username_key:
+            if count > 0:
+                user["firsts"] = count
+                user["lastFirstTimestamp"] = current_timestamp
+            else:
+                data["leaderboard"].pop(i)
+            user_found = True
+            break
+
+    if not user_found and count > 0:
+        data["leaderboard"].append({
+            "username": username_key,
+            "displayName": username.strip(),
+            "firsts": count,
+            "lastFirstTimestamp": current_timestamp
+        })
+
+    save_leaderboard_data(data)
+    return data
+
+def remove_user(username):
+    """Supprimer un utilisateur du classement"""
+    data = load_leaderboard_data()
+    username_key = username.lower()
+    data["leaderboard"] = [u for u in data["leaderboard"] if u["username"].lower() != username_key]
+    save_leaderboard_data(data)
+    return data
+
 class FirstsHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=os.path.dirname(os.path.abspath(__file__)), **kwargs)
@@ -146,7 +182,80 @@ class FirstsHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps(response).encode())
                 
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] First ajouté: {username}")
-                
+
+            except Exception as e:
+                print(f"Erreur: {e}")
+                self.send_error(500, str(e))
+        elif self.path == '/set-user-count':
+            try:
+                content_length = int(self.headers['Content-Length'])
+                post_data = self.rfile.read(content_length)
+                data = json.loads(post_data.decode('utf-8'))
+
+                username = data.get('username', '').strip()
+                count = data.get('count')
+
+                if not username:
+                    self.send_error(400, "Username requis")
+                    return
+                if not isinstance(count, (int, float)):
+                    self.send_error(400, "Paramètre count (nombre) requis")
+                    return
+
+                updated_data = set_user_count(username, int(count))
+
+                response = {
+                    'success': True,
+                    'message': f'Compteur corrigé pour {username}',
+                    'username': username,
+                    'count': int(count),
+                    'data': updated_data
+                }
+
+                self.send_response(200)
+                self.send_header('Content-type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.send_header('Access-Control-Allow-Methods', 'POST, GET, OPTIONS')
+                self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+                self.end_headers()
+                self.wfile.write(json.dumps(response).encode())
+
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] Correction manuelle: {username} -> {int(count)}")
+
+            except Exception as e:
+                print(f"Erreur: {e}")
+                self.send_error(500, str(e))
+        elif self.path == '/remove-user':
+            try:
+                content_length = int(self.headers['Content-Length'])
+                post_data = self.rfile.read(content_length)
+                data = json.loads(post_data.decode('utf-8'))
+
+                username = data.get('username', '').strip()
+
+                if not username:
+                    self.send_error(400, "Username requis")
+                    return
+
+                updated_data = remove_user(username)
+
+                response = {
+                    'success': True,
+                    'message': f'{username} supprimé du classement',
+                    'username': username,
+                    'data': updated_data
+                }
+
+                self.send_response(200)
+                self.send_header('Content-type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.send_header('Access-Control-Allow-Methods', 'POST, GET, OPTIONS')
+                self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+                self.end_headers()
+                self.wfile.write(json.dumps(response).encode())
+
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] Utilisateur supprimé: {username}")
+
             except Exception as e:
                 print(f"Erreur: {e}")
                 self.send_error(500, str(e))
