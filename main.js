@@ -927,8 +927,7 @@ function initializeWidget() {
         window.firstsLeaderboard = {
             // Gestion des firsts
             addFirst: (username) => leaderboard.addFirst(username),
-            addMultiple: (username, count) => leaderboard.addMultipleFirsts(username, count),
-            
+
             // Gestion du classement
             reset: () => leaderboard.resetLeaderboard(),
             import: (data) => leaderboard.importLeaderboard(data),
@@ -959,7 +958,6 @@ function initializeWidget() {
 
 [Info] GESTION DES FIRSTS:
 - addFirst('username')                    : Ajouter 1 first
-- addMultiple('username', count)          : Ajouter plusieurs firsts
 - getUser('username')                     : Obtenir le nombre de firsts d'un user
 
 [Info] GESTION DES UTILISATEURS:
@@ -986,7 +984,6 @@ function initializeWidget() {
 
 [Info] EXEMPLES D'USAGE:
 - firstsLeaderboard.addFirst('username')
-- firstsLeaderboard.addMultiple('username', 5)
 - firstsLeaderboard.import([['user1', 10], ['user2', 5]])
 - firstsLeaderboard.setUserCount('username', 15)
 - firstsLeaderboard.checkSync()          : Vérifier la sync
