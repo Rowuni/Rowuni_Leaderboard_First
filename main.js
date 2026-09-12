@@ -753,8 +753,7 @@ class FirstsLeaderboard {
     showEmptyMessage() {
         this.leaderboardElement.innerHTML = `
             <div class="empty-message">
-                En attente des premiers "firsts"...<br>
-                Soyez le premier à arriver sur le stream !
+                Chargement en cours...<br>
             </div>
         `;
     }
