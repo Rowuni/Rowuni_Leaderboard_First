@@ -1,6 +1,6 @@
 # Rowuni Leaderboard First
 
-> Un système de classement interactif et en temps réel pour suivre les "firsts" sur le stream de Rowuni
+> Un système de classement interactif et en temps réel pour suivre les firsts sur mon stream (Rowuni sur Twitch)
 
 [![Status](https://img.shields.io/badge/status-active-success.svg)]()
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
@@ -10,7 +10,7 @@
 
 ## À propos
 
-**Ce classement des firsts** est un système de classement développé pour le stream de Rowuni. Il permet de suivre en temps réel qui obtient le "first" sur le stream, et ainsi l'afficher sur le stream starting.
+**Ce classement des firsts** est un système de classement développé pour mon stream. Il permet de suivre en temps réel qui obtient le "first" sur le stream, et ainsi l'afficher sur le stream starting.
 
 ## 🛠️ Technologies
 
@@ -48,6 +48,10 @@
 4. **Accéder à l'interface web**
    - Le serveur démarre automatiquement sur `http://localhost:8080`
    - Votre navigateur devrait s'ouvrir automatiquement
+
+5. **Afficher le leaderboard dans Streamlabs ou OBS** 
+   - Ajouter une source "widget personnalisé"
+   - Entrer dans l'URL http://localhost:8080
 
 <br>
 
